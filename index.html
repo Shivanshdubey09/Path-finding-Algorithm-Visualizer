@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathfinding Algorithm Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>Pathfinding Algorithm Visualizer</h1>
+        <p>Visualize how different pathfinding algorithms work to find the shortest path</p>
+        <div class="tech-stack">
+            <span class="tech-badge">🌐 HTML/CSS/JS Frontend</span>
+            <span class="tech-badge">⚡ C++ Algorithms</span>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <div class="control-box">
+            <h3>Algorithm</h3>
+            <select id="algorithmSelect">
+                <option value="bfs">BFS (Breadth-First Search)</option>
+                <option value="dijkstra">Dijkstra's Algorithm</option>
+                <option value="astar">A* Algorithm</option>
+            </select>
+        </div>
+
+        <div class="control-box">
+            <h3>Speed</h3>
+            <input type="range" id="speedSlider" min="1" max="100" value="50">
+            <div class="speed-label">
+                <span>Slow</span>
+                <span>Fast</span>
+            </div>
+        </div>
+
+        <div class="control-box">
+            <h3>Mode</h3>
+            <button id="wallMode" class="mode-button active">Wall</button>
+            <button id="startMode" class="mode-button">Start</button>
+            <button id="endMode" class="mode-button">End</button>
+            <button id="randomMaze" class="mode-button maze-btn">🎲 Random Maze</button>
+        </div>
+
+        <div class="control-box">
+            <h3>Controls</h3>
+            <button id="startButton" class="action-button start-btn">▶ Start</button>
+            <button id="clearButton" class="action-button">Clear Path</button>
+            <button id="resetButton" class="action-button">Reset</button>
+        </div>
+    </div>
+
+    <!-- Legend and Statistics -->
+    <div class="info-section">
+        <div class="info-box">
+            <h3>Legend</h3>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="color-box start-color"></div>
+                    <span>Start Node</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box end-color"></div>
+                    <span>End Node</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box wall-color"></div>
+                    <span>Wall</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box visited-color"></div>
+                    <span>Visited</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box path-color"></div>
+                    <span>Shortest Path</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box empty-color"></div>
+                    <span>Unvisited</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>Statistics</h3>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number" id="visitedCount">0</div>
+                    <div class="stat-label">Nodes Visited</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="pathLength">0</div>
+                    <div class="stat-label">Path Length</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid-section">
+        <h3>Grid</h3>
+        <p>Click and drag to draw walls, or use random maze to generate obstacles</p>
+        <div id="grid" class="grid"></div>
+    </div>
+
+    <!-- Algorithm Information -->
+    <div class="algorithm-info">
+        <h3>Algorithm Information</h3>
+        <div class="algorithm-cards">
+            <div class="algorithm-card">
+                <h4>BFS (Breadth-First Search) <span id="bfsSelected" class="selected">Selected</span></h4>
+                <p>BFS explores nodes level by level, like ripples in water. It's simple, fast, and guarantees the shortest path in unweighted grids!</p>
+                <ul>
+                    <li><strong>Time Complexity:</strong> O(V + E)</li>
+                    <li><strong>Space Complexity:</strong> O(V)</li>
+                    <li><strong>Optimal:</strong> Yes (unweighted)</li>
+                    <li><strong>Strategy:</strong> Queue (FIFO)</li>
+                </ul>
+            </div>
+
+            <div class="algorithm-card">
+                <h4>Dijkstra's Algorithm <span id="dijkstraSelected" class="selected hidden">Selected</span></h4>
+                <p>Dijkstra's algorithm finds the shortest path between nodes in a graph. It's guaranteed to find the optimal solution but explores nodes in all directions equally.</p>
+                <ul>
+                    <li><strong>Time Complexity:</strong> O((V + E) log V)</li>
+                    <li><strong>Space Complexity:</strong> O(V)</li>
+                    <li><strong>Optimal:</strong> Yes</li>
+                    <li><strong>Weighted:</strong> Yes</li>
+                </ul>
+            </div>
+
+            <div class="algorithm-card">
+                <h4>A* Algorithm <span id="astarSelected" class="selected hidden">Selected</span></h4>
+                <p>A* is an extension of Dijkstra's algorithm that uses a heuristic to guide its search toward the goal, making it more efficient for pathfinding.</p>
+                <ul>
+                    <li><strong>Time Complexity:</strong> O(b^d)</li>
+                    <li><strong>Space Complexity:</strong> O(b^d)</li>
+                    <li><strong>Optimal:</strong> Yes (with admissible heuristic)</li>
+                    <li><strong>Heuristic:</strong> Manhattan Distance</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- C++ Instructions -->
+    <!-- <div class="cpp-instructions">
+        <h3>🔧 Running C++ Algorithms</h3>
+        <div class="instruction-grid">
+            <div class="instruction-card">
+                <h4>📦 Compile Individual Files</h4>
+                <code>g++ -o bfs algorithms/bfs.cpp</code><br>
+                <code>g++ -o dijkstra algorithms/dijkstra.cpp</code><br>
+                <code>g++ -o astar algorithms/astar.cpp</code>
+            </div>
+            <div class="instruction-card">
+                <h4>🚀 Run Algorithms</h4>
+                <code>./bfs</code><br>
+                <code>./dijkstra</code><br>
+                <code>./astar</code>
+            </div>
+            <div class="instruction-card">
+                <h4>⚡ Use Makefile</h4>
+                <code>make all</code> - Compile all<br>
+                <code>make run-all</code> - Run all<br>
+                <code>make clean</code> - Clean up
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Load JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
